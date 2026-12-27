@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <meta name="theme-color" content="#44dbef" />
+    <meta
+      name="description"
+      content="一条鱼，一部手机，30 秒。按住下钩，左右拖动，松手收线。看看今天谁才是鱼。"
+    />
+    <meta property="og:title" content="人类上钩了！" />
+    <meta property="og:description" content="你是一条鱼，鱼饵是一部手机。30 秒能钓几个人？" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://tangyihang-jiayou.github.io/phone-bait/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>人类上钩了！ · PHONE BAIT</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='36' r='35' fill='%23fd573a'/%3E%3Cpath d='M36 58C-18 20 29 7 36 26C43 7 90 20 36 58' fill='white'/%3E%3C/svg%3E"
+    />
+    <style>
+      @font-face {
+        font-family: Bait;
+        font-weight: 900;
+        src: url(./assets/bait.woff2) format('woff2');
+        font-display: swap;
+      }
+      :root {
+        color-scheme: light;
+        --top: env(safe-area-inset-top, 0px);
+        --bottom: env(safe-area-inset-bottom, 0px);
+        --left: env(safe-area-inset-left, 0px);
+        --right: env(safe-area-inset-right, 0px);
+      }
+      * {
+        box-sizing: border-box;
+        touch-action: none;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #30cdf7;
+        width: 100%;
+        height: 100%;
+        overscroll-behavior: none;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        outline: none;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        font: bold 19px sans-serif;
+        color: #14254a;
+        background: linear-gradient(#70edff, #23cfef);
+        pointer-events: none;
+      }
+      #boot b {
+        height: 7px;
+        background: #fff;
+        border-radius: 20px;
+        margin-top: 14px;
+        animation: boot 1s ease-in-out infinite alternate;
+        transform-origin: left;
+      }
+      @keyframes boot {
+        from {
+          transform: scaleX(0.1);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="game"
+      tabindex="0"
+      role="application"
+      aria-label="人类上钩了！按回车开始。按住空格下钩，左右键移动，松开收线。按 P 暂停，M 切换声音。"
+    ></canvas>
+    <div id="boot">正在挂饵…<b></b></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
